@@ -56,3 +56,12 @@ application-secret.properties
 # ========== Database ==========
 *.db
 *.sqlite
+
+# Node.js (if any)
+node_modules/
+package.json
+package-lock.json
+yarn.lock
+
+# Spring Boot HELP
+HELP.md
