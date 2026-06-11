@@ -1,0 +1,58 @@
+# ========== Maven ==========
+target/
+!.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+# ========== IntelliJ IDEA ==========
+.idea/
+*.iws
+*.iml
+*.ipr
+out/
+.idea_modules/
+
+# ========== Eclipse ==========
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+# ========== VS Code ==========
+.vscode/
+
+# ========== Mac OS ==========
+.DS_Store
+
+# ========== Windows ==========
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# ========== Logs ==========
+*.log
+logs/
+spring.log
+
+# ========== Application Files ==========
+# Sensitive data — passwords, secrets
+application-local.properties
+application-prod.properties
+application-secret.properties
+
+# ========== Build Outputs ==========
+*.jar
+*.war
+*.ear
+*.class
+
+# ========== Environment ==========
+.env
+.env.local
+
+# ========== Database ==========
+*.db
+*.sqlite
