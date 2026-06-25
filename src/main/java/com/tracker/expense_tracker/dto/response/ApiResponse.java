@@ -1,4 +1,4 @@
-package com.tracker.expense_tracker.dto.response;
+package com.blog.blog_api.DTO.response;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import lombok.*;

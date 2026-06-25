@@ -1,0 +1,54 @@
+# ========== Docker Compose Configuration ==========
+# Version: 3.8 (stable, well-supported)
+version: '3.8'
+
+# ========== Services (Containers) ==========
+services:
+
+
+  # ----- MySQL Database Container -----
+  mysql:
+    image: mysql:8.0
+    container_name: expense-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: 2706
+      MYSQL_DATABASE: expense_tracker
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+    networks:
+      - expense-network
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ----- Expense Tracker App Container -----
+  app:
+    image: expense-tracker:2.0
+    container_name: expense-app
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/expense_tracker
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: 2706
+    ports:
+      - "8080:8080"
+    networks:
+      - expense-network
+
+# ========== Networks ==========
+networks:
+  expense-network:
+    driver: bridge
+
+# ========== Volumes ==========
+volumes:
+  mysql-data:
+
